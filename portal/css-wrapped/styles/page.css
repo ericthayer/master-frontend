@@ -1,0 +1,143 @@
+/* Page frame for the CSS Wrapped playground. Uses the portal's tokens; adds no new colors. */
+body {
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--bg);
+}
+
+cw-app {
+  display: block;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--space-5) clamp(var(--space-4), 3vw, var(--space-7));
+  container: page / inline-size;
+}
+
+.page-crumbs {
+  display: flex;
+  gap: var(--space-2);
+  margin-block-end: var(--space-5);
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+}
+
+.page-head {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-end: var(--space-6);
+  border-block-end: 1px solid var(--border);
+}
+.page-head h1 { font-size: var(--step-4); }
+.page-lede { max-width: var(--measure); color: var(--fg-muted); font-size: var(--step-1); }
+
+.page-summary { display: grid; gap: var(--space-2); max-width: 36rem; margin-block-start: var(--space-3); }
+.page-summary meter { inline-size: 100%; block-size: 10px; }
+.page-summary strong { color: var(--accent); }
+
+.page-layout {
+  display: grid;
+  gap: var(--space-6);
+  padding-block-start: var(--space-6);
+}
+
+.page-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-content: start; }
+
+@container page (min-width: 960px) {
+  .page-layout { grid-template-columns: 16rem minmax(0, 1fr); }
+  .page-side {
+    position: sticky;
+    inset-block-start: var(--space-4);
+    max-block-size: calc(100dvh - var(--space-6));
+    overflow-y: auto;
+    align-self: start;
+  }
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.segmented { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.segmented legend { padding: 0; margin-block-end: var(--space-2); font-size: var(--step--1); color: var(--fg-muted); }
+.segmented-options {
+  display: flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+}
+.segmented label {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-block-size: 40px;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+.segmented label + label { border-inline-start: 1px solid var(--border-strong); }
+.segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.segmented label:has(:checked) { background: var(--accent-soft); color: var(--accent); }
+.segmented label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* Fallback for browsers without :has(): the native radio stays visible. */
+@supports not selector(:has(*)) {
+  .segmented input { position: static; opacity: 1; }
+}
+
+.filters-check { display: flex; gap: var(--space-2); align-items: center; font-size: var(--step--1); min-block-size: 32px; }
+.filters-check input { inline-size: 18px; block-size: 18px; accent-color: var(--accent); }
+.filters-search { font-size: var(--step--1); color: var(--fg-muted); }
+.filters input[type="search"] {
+  inline-size: 100%;
+  min-block-size: 40px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px; /* stops iOS zooming on focus */
+}
+.filters-count { font-size: var(--step--1); color: var(--fg-muted); }
+
+.toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.toc > ul { gap: var(--space-4); }
+.toc > ul > li > a { font-family: var(--font-mono); font-size: var(--step--1); color: var(--fg-muted); text-decoration: none; letter-spacing: 0.08em; }
+.toc ul ul { margin-block-start: var(--space-2); }
+.toc ul ul a {
+  display: block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-s);
+  color: var(--fg);
+  text-decoration: none;
+  font-size: var(--step--1);
+}
+.toc ul ul a:hover { background: var(--surface-2); }
+
+.page-main { display: grid; gap: var(--space-7); min-inline-size: 0; }
+.page-main:focus { outline: none; }
+
+.year { display: grid; gap: var(--space-6); }
+.year-title { font-size: var(--step-3); }
+.category { display: grid; gap: var(--space-4); }
+.category-head { display: grid; gap: var(--space-1); }
+.category-title { font-size: var(--step-2); scroll-margin-block-start: var(--space-4); }
+.category-head p { color: var(--fg-muted); }
+.feature-list { display: grid; gap: var(--space-5); }
+
+.page-foot {
+  margin-block-start: var(--space-7);
+  padding-block: var(--space-5);
+  border-block-start: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: var(--step--1);
+}
+
+[hidden] { display: none !important; }

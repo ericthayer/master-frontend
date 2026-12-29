@@ -1,0 +1,68 @@
+/* Demos: CSS Wrapped 2026, Foundational UI components */
+
+[data-demo="focusgroup"] .fg-toolbar { display: flex; flex-wrap: wrap; gap: var(--space-3); padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
+[data-demo="focusgroup"] .fg-group { display: flex; gap: 2px; padding: 2px; border-radius: var(--radius-s); background: var(--surface-3); }
+[data-demo="focusgroup"] .fg-group button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+[data-demo="focusgroup"] .fg-group button:hover { background: var(--surface-2); }
+[data-demo="focusgroup"] .fg-group button:is([aria-pressed="true"], [aria-checked="true"]) { background: var(--accent); color: var(--accent-ink); }
+[data-demo="focusgroup"] .fg-group button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+[data-demo="customizable-select-listbox"] .lb-select { inline-size: 100%; max-inline-size: 26rem; }
+@supports (appearance: base-select) {
+  [data-demo="customizable-select-listbox"] .lb-select {
+    appearance: base-select;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: var(--space-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+    block-size: auto;
+  }
+  [data-demo="customizable-select-listbox"] .lb-select legend {
+    padding: var(--space-2) var(--space-2) var(--space-1);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  [data-demo="customizable-select-listbox"] option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-s);
+    border: 1px solid transparent;
+  }
+  [data-demo="customizable-select-listbox"] option:hover { background: var(--surface-2); }
+  [data-demo="customizable-select-listbox"] option:checked { background: var(--accent-soft); border-color: var(--accent); }
+  [data-demo="customizable-select-listbox"] option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    visibility: visible;
+    content: "";
+    display: grid;
+    place-items: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border: 2px solid var(--border-strong);
+    border-radius: 4px;
+  }
+  [data-demo="customizable-select-listbox"] option:checked::checkmark { content: "✓"; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+  [data-demo="customizable-select-listbox"] .lb-copy { display: grid; }
+  [data-demo="customizable-select-listbox"] .lb-title { font-weight: 600; }
+  [data-demo="customizable-select-listbox"] .lb-desc { font-size: var(--step--1); color: var(--fg-muted); }
+}

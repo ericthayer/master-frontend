@@ -1,0 +1,29 @@
+/* Demos: CSS Wrapped 2026, CSS productivity */
+
+[data-demo="better-feature-detection-with-at-rule-and-named-feature"] .bfd-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+[data-demo="better-feature-detection-with-at-rule-and-named-feature"] li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-s); background: var(--surface); font-size: var(--step--1); }
+[data-demo="better-feature-detection-with-at-rule-and-named-feature"] li strong { color: var(--warn); }
+[data-demo="better-feature-detection-with-at-rule-and-named-feature"] li.is-ok strong { color: var(--ok); }
+
+[data-demo="css-light-dark-with-image-values"] .ld-banner { display: grid; place-items: center; min-block-size: 10rem; padding: var(--space-4); border-radius: var(--radius-m); background-color: gray; background-image: light-dark(linear-gradient(120deg, #9dd5ff, #90e1a5, #fde293), linear-gradient(120deg, #102a54, #143d23, #4d3800)); color: light-dark(#0d1113, #ffffff); font-family: var(--font-display); font-size: var(--step-1); text-align: center; }
+
+[data-demo="animationevent-animation"] .aea-stage { display: grid; place-items: center; block-size: 9rem; }
+[data-demo="animationevent-animation"] .aea-box { inline-size: 4.5rem; aspect-ratio: 1; border-radius: var(--radius-m); background: var(--accent); }
+[data-demo="animationevent-animation"] .aea-box.is-spinning { animation: aea-spin 2.5s linear infinite; }
+@keyframes aea-spin { to { rotate: 1turn; } }
+
+[data-demo="the-opaquerange-interface"] .or-input { inline-size: 100%; min-block-size: 48px; padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--fg); font-family: var(--font-mono); font-size: 16px; }
+::highlight(cw-filter) { background-color: #e3c8ff; color: #3d1466; }
+
+[data-demo="css-random"] .rnd-stage { --max: calc(5rem + var(--jitter, 0rem)); display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; gap: var(--space-3); min-block-size: 11rem; }
+[data-demo="css-random"] .rnd-box { inline-size: 4rem; block-size: 4rem; border-radius: var(--radius-s); background: var(--accent); }
+[data-demo="css-random"] [data-key="auto"] .rnd-box { inline-size: random(2rem, var(--max)); block-size: random(2rem, var(--max)); rotate: random(-12deg, 12deg); }
+[data-demo="css-random"] [data-key="element"] .rnd-box { inline-size: random(element-scoped, 2rem, var(--max)); block-size: random(element-scoped, 2rem, var(--max)); rotate: random(element-scoped, -12deg, 12deg); }
+[data-demo="css-random"] [data-key="property"] .rnd-box { inline-size: random(property-scoped, 2rem, var(--max)); block-size: random(property-scoped, 2rem, var(--max)); rotate: random(property-scoped, -12deg, 12deg); }
+[data-demo="css-random"] [data-key="named"] .rnd-box { inline-size: random(--box, 2rem, var(--max)); block-size: random(--box, 2rem, var(--max)); rotate: random(--box, -12deg, 12deg); }
+
+[data-demo="the-revert-rule-keyword"] .rr-text { color: var(--hue-html); font-weight: 600; }
+[data-demo="the-revert-rule-keyword"] .rr-special { padding: var(--space-3); border: 2px solid currentColor; border-radius: var(--radius-s); }
+/* One variant rule sets red, then reverts itself where the keyword is understood. */
+[data-demo="the-revert-rule-keyword"] .rr-special:not(.is-reverting) { color: var(--danger); }
+[data-demo="the-revert-rule-keyword"] .rr-special.is-reverting { color: var(--danger); color: revert-rule; }

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<title>CSS Wrapped 2025–2026 playground · Frontend Academy</title>
+<meta name="description" content="Try every CSS and UI feature from Chrome's CSS Wrapped 2025 and 2026, with live demos, plain-language notes and support checks for your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="styles/page.css">
+<link rel="stylesheet" href="styles/card.css">
+<link rel="modulepreload" href="js/main.js">
+</head>
+<body>
+<a class="skip-link" href="#features">Skip to features</a>
+
+<cw-app>
+  <header class="page-head">
+    <nav class="page-crumbs" aria-label="Breadcrumb">
+      <a href="../">Frontend Academy</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">CSS Wrapped playground</span>
+    </nav>
+    <p class="eyebrow">Lab · 55 features</p>
+    <h1>What’s new in CSS, 2025–2026</h1>
+    <p class="page-lede">
+      Every feature from Chrome’s <a href="https://chrome.dev/css-wrapped-2025/">CSS Wrapped 2025</a> and
+      <a href="https://chrome.dev/css-wrapped-2026/">CSS Wrapped 2026</a>, each with a plain-language note,
+      the code, and a live demo you can play with. Each card checks whether your browser runs the feature
+      and shows the fallback when it doesn’t.
+    </p>
+    <div class="page-summary" data-slot="summary" aria-live="polite"></div>
+  </header>
+
+  <div class="page-layout">
+    <aside class="page-side">
+      <form class="filters" role="search" aria-label="Filter features">
+        <fieldset class="segmented">
+          <legend>Year</legend>
+          <div class="segmented-options">
+            <label><input type="radio" name="year" value="all" checked> All</label>
+            <label><input type="radio" name="year" value="2025"> 2025</label>
+            <label><input type="radio" name="year" value="2026"> 2026</label>
+          </div>
+        </fieldset>
+        <label class="filters-check"><input type="checkbox" id="runnable-only"> Only what runs here</label>
+        <label class="filters-search" for="feature-search">Search features</label>
+        <input type="search" id="feature-search" placeholder="e.g. scroll, select, color" autocomplete="off">
+        <p class="filters-count" data-slot="count" aria-live="polite"></p>
+      </form>
+      <nav class="toc" aria-label="Feature categories">
+        <ul data-slot="toc"></ul>
+      </nav>
+    </aside>
+
+    <main id="features" class="page-main" tabindex="-1" data-slot="features">
+      <noscript><p class="demo-note">The demos and support checks need JavaScript.</p></noscript>
+    </main>
+  </div>
+
+  <footer class="page-foot">
+    <p>Feature list and code adapted from Chrome DevRel’s CSS Wrapped pages. Support checks run in your browser, so results differ between Chrome, Safari and Firefox.</p>
+  </footer>
+</cw-app>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

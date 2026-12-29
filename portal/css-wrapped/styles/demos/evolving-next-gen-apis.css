@@ -1,0 +1,13 @@
+/* Demos: CSS Wrapped 2026, Evolving & next-gen APIs */
+
+[data-demo="out-of-order-streaming"] iframe { display: block; inline-size: 100%; block-size: 11rem; border: 1px solid var(--border-strong); border-radius: var(--radius-s); }
+
+[data-demo="renewed-html-insertion-streaming-methods"] .ins-input { inline-size: 100%; padding: var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--fg); font-family: var(--font-mono); font-size: 16px; resize: vertical; }
+[data-demo="renewed-html-insertion-streaming-methods"] .ins-source { margin: 0; padding: var(--space-3); border-radius: var(--radius-s); background: var(--code-bg); font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-demo="renewed-html-insertion-streaming-methods"] summary { min-block-size: 32px; cursor: pointer; font-size: var(--step--1); }
+[data-demo="renewed-html-insertion-streaming-methods"] .ins-methods { columns: 11rem; margin: 0; padding-inline-start: var(--space-4); font-family: var(--font-mono); font-size: 0.75rem; }
+
+[data-demo="html-in-canvas"] .hic-canvas { display: block; inline-size: 100%; block-size: 17rem; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); }
+[data-demo="html-in-canvas"] .hic-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); inline-size: 15rem; padding: var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--radius-m); background: var(--surface-3); color: var(--fg); }
+[data-demo="html-in-canvas"] .hic-form input { min-block-size: 40px; padding: 0 var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-s); background: var(--surface); color: var(--fg); font: inherit; font-size: 16px; }
+[data-demo="html-in-canvas"] .hic-form output { min-block-size: 1.6em; font-weight: 600; }

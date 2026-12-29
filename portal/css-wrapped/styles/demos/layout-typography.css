@@ -1,0 +1,59 @@
+/* Demos: CSS Wrapped 2026, Layout & typography */
+
+/* Anchors with transforms */
+[data-demo="css-anchor-positioning-with-transforms"] .apt-stage { position: relative; display: grid; place-items: center; block-size: 13rem; overflow: clip; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); }
+[data-demo="css-anchor-positioning-with-transforms"] .apt-anchor { anchor-name: --apt; transform: translateX(var(--x, 0)) scale(var(--s, 1)); padding: var(--space-3); border-radius: var(--radius-s); background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+[data-demo="css-anchor-positioning-with-transforms"] .apt-tip { position: absolute; position-anchor: --apt; position-area: top; margin-block-end: 8px; padding: var(--space-1) var(--space-3); border-radius: var(--radius-s); background: var(--fg); color: var(--bg); font-size: var(--step--1); white-space: nowrap; }
+
+/* Column wrapping */
+[data-demo="column-wrapping-for-multicol"] .cwm-article { columns: 8rem; column-height: var(--h, 9rem); column-wrap: wrap; column-fill: auto; gap: 2rem 1.25rem; column-rule: 1px solid var(--border-strong); row-rule: 2px solid var(--accent); padding: var(--space-3); border-radius: var(--radius-s); background: var(--surface); font-size: var(--step--1); }
+[data-demo="column-wrapping-for-multicol"] .cwm-article p + p { margin-block-start: var(--space-3); }
+
+/* text-scale */
+[data-demo="meta-name-text-scale"] .mts-box { display: grid; gap: var(--space-1); }
+[data-demo="meta-name-text-scale"] .mts-size { font-family: var(--font-display); font-size: var(--step-4); line-height: 1.1; color: var(--accent); }
+
+/* border-shape */
+[data-demo="css-border-shape"] .bsh-stage { display: flex; flex-wrap: wrap; gap: var(--space-5); align-items: center; padding: var(--space-3); }
+[data-demo="css-border-shape"] :is(.bsh-chevron, .bsh-circle) { border: 5px var(--line, dashed) var(--accent); background: var(--accent-soft); font-weight: 700; }
+[data-demo="css-border-shape"] .bsh-chevron {
+  padding: var(--space-4) calc(var(--depth, 28px) + var(--space-3)) var(--space-4) var(--space-4);
+  border-shape: shape(from top left, hline to calc(100% - var(--depth, 28px)), line to right center, line to calc(100% - var(--depth, 28px)) bottom, hline to left, close);
+}
+[data-demo="css-border-shape"] .bsh-circle { display: grid; place-items: center; inline-size: 7rem; aspect-ratio: 1; border-shape: circle(); box-shadow: 0 10px 18px rgb(0 0 0 / 0.35); }
+
+/* contrast-color() */
+[data-demo="css-contrast-color"] .ccl-stage { padding: var(--space-4) 0; }
+[data-demo="css-contrast-color"] .ccl-button { display: inline-block; padding: var(--space-4) var(--space-5); border-radius: var(--radius-m); background: var(--brand); color: contrast-color(var(--brand)); font-size: var(--step-1); font-weight: 700; }
+
+/* Gap decorations */
+[data-demo="css-gap-decorations"] .gd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; column-rule: var(--w, 2px) var(--style, solid) var(--accent); row-rule: var(--w, 2px) var(--style, solid) var(--warn); }
+[data-demo="css-gap-decorations"] .gd-grid span { display: grid; place-items: center; min-block-size: 3.5rem; border-radius: var(--radius-s); background: var(--surface); font-family: var(--font-mono); }
+
+/* text-fit */
+[data-demo="css-text-fit-property"] .tf-poster { inline-size: var(--box, 100%); padding: var(--space-3); border-radius: var(--radius-s); background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.05; white-space: nowrap; }
+
+/* flex-wrap: balance */
+[data-demo="css-flex-wrap-balance"] .fwb-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); inline-size: var(--box, 100%); margin: 0; padding: var(--space-3); list-style: none; border: 1px solid var(--border-strong); border-radius: var(--radius-s); background: var(--surface); }
+[data-demo="css-flex-wrap-balance"] li { padding: var(--space-1) var(--space-3); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: var(--step--1); font-weight: 600; }
+
+/* alpha() */
+[data-demo="color-alpha-function"] .al-stage { display: grid; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-s); background: repeating-conic-gradient(var(--surface-3) 0 25%, var(--surface) 0 50%) 0 0 / 20px 20px; }
+[data-demo="color-alpha-function"] .al-card { padding: var(--space-5) var(--space-3); border: 3px solid var(--brand); border-radius: var(--radius-s); background: alpha(from var(--brand) / var(--a, 50%)); font-family: var(--font-mono); font-size: var(--step--1); font-weight: 600; }
+[data-demo="color-alpha-function"] .al-ramp { display: grid; grid-template-columns: repeat(7, 1fr); margin: 0; padding: 0; list-style: none; }
+[data-demo="color-alpha-function"] .al-ramp li { padding: var(--space-3) 0; text-align: center; font-family: var(--font-mono); font-size: 0.75rem; }
+[data-demo="color-alpha-function"] :is(.al-card, .al-ramp) span { padding: 2px 4px; border-radius: 3px; background: var(--bg); color: var(--fg); }
+[data-demo="color-alpha-function"] .al-10 { background: alpha(from var(--brand) / 10%); }
+[data-demo="color-alpha-function"] .al-25 { background: alpha(from var(--brand) / 25%); }
+[data-demo="color-alpha-function"] .al-40 { background: alpha(from var(--brand) / 40%); }
+[data-demo="color-alpha-function"] .al-55 { background: alpha(from var(--brand) / 55%); }
+[data-demo="color-alpha-function"] .al-70 { background: alpha(from var(--brand) / 70%); }
+[data-demo="color-alpha-function"] .al-85 { background: alpha(from var(--brand) / 85%); }
+[data-demo="color-alpha-function"] .al-100 { background: alpha(from var(--brand) / 100%); }
+
+/* Responsive iframes */
+[data-demo="responsively-sized-iframes"] iframe { display: block; inline-size: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-s); }
+
+/* margin-trim */
+[data-demo="css-margin-trim"] .mt-card { display: flow-root; padding: var(--space-3); border: 2px solid var(--accent); border-radius: var(--radius-s); background: repeating-linear-gradient(45deg, var(--accent-soft) 0 6px, transparent 6px 12px); }
+[data-demo="css-margin-trim"] .mt-card p { margin-block: 2rem; padding: var(--space-2) var(--space-3); border-radius: 4px; background: var(--surface); }
