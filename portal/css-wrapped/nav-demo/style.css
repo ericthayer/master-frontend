@@ -1,0 +1,19 @@
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+:root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #131819; color: #e4ece9; }
+body { margin: 0; padding: 16px; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; border-radius: 12px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tile { display: grid; gap: 6px; font-weight: 600; text-decoration: none; }
+.pic { display: block; block-size: 92px; border-radius: 12px; }
+[data-c="1"] .pic { background: linear-gradient(135deg, #f0883e, #fbbf24); }
+[data-c="2"] .pic { background: linear-gradient(135deg, #60a5fa, #22d3ee); }
+[data-c="3"] .pic { background: linear-gradient(135deg, #3ecf8e, #60a5fa); }
+[data-c="4"] .pic { background: linear-gradient(135deg, #a78bfa, #f472b6); }
+
+/* The whole feature: name only the picture that was clicked. */
+:navigation-source .pic { view-transition-name: pic; }
+
+.detail .pic { block-size: 170px; margin-block: 12px; view-transition-name: pic; }
+.detail h1 { margin: 0; font-size: 1.2rem; }
+::view-transition-group(pic) { animation-duration: 0.4s; }

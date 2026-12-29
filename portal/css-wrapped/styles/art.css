@@ -1,0 +1,42 @@
+/* Feature artwork. One hue per category (--art), everything else from the portal's neutrals. */
+.media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: clip;
+  background: radial-gradient(120% 120% at 20% 0%, color-mix(in srgb, var(--art) 16%, transparent), transparent 60%), var(--surface-2);
+}
+[data-category="customizable-components"] { --art: var(--hue-cicd); }
+[data-category="next-gen-interactions"] { --art: var(--hue-html); }
+[data-category="optimized-ergonomics"] { --art: var(--hue-git); }
+[data-category="foundational-ui-components"] { --art: var(--hue-a11y); }
+[data-category="dynamic-interactions"] { --art: var(--hue-vite); }
+[data-category="layout-typography"] { --art: var(--hue-comp); }
+[data-category="css-productivity"] { --art: var(--hue-devtools); }
+[data-category="evolving-next-gen-apis"] { --art: var(--hue-md); }
+
+.art { display: block; inline-size: 100%; block-size: 100%; }
+.art .a { fill: var(--art); }
+.art .c2 { fill: color-mix(in srgb, var(--art) 65%, var(--fg)); }
+.art .c3 { fill: color-mix(in srgb, var(--art) 50%, var(--surface-3)); }
+.art .dim { opacity: 0.45; }
+.art .s { fill: color-mix(in srgb, var(--fg) 13%, var(--surface-2)); }
+.art .b { fill: var(--border-strong); }
+.art .f { fill: var(--fg); }
+.art .m { fill: color-mix(in srgb, var(--fg) 30%, var(--surface)); }
+.art .i { fill: var(--surface); }
+.art .p { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.5; }
+.art .h { fill: color-mix(in srgb, var(--art) 26%, var(--surface)); }
+.art .hd { fill: color-mix(in srgb, var(--art) 22%, var(--surface)); stroke: var(--art); stroke-width: 4; stroke-dasharray: 10 7; }
+.art .hx { fill: color-mix(in srgb, var(--art) 20%, var(--surface)); stroke: var(--art); stroke-width: 2; }
+.art :is(.la, .lb, .ld, .li) { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.art .la { stroke: var(--art); }
+.art .w { stroke-width: 4; }
+.art .lb { stroke: var(--border-strong); stroke-width: 1.5; }
+.art .ld { stroke: color-mix(in srgb, var(--fg) 55%, transparent); stroke-width: 2; stroke-dasharray: 5 6; }
+.art .li { stroke: var(--surface); }
+.art .cur { fill: var(--fg); stroke: var(--bg); stroke-width: 1.5; }
+.art text { font-family: var(--font-mono); font-weight: 600; }
+.art .tf { fill: var(--fg); font-family: var(--font-display); font-weight: 700; }
+.art .ti { fill: var(--surface); font-family: var(--font-display); font-weight: 700; }
+.art .ta { fill: var(--art); }
+.art .tm { fill: var(--fg-muted); }

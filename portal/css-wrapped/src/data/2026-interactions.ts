@@ -1,17 +1,7 @@
 import type { Feature } from '../types.js';
-import { hasProp, knowsProperty, probe, supportsCondition, supportsDecl, supportsSelector, yesNo } from '../lib/support.js';
 import { blog, wrapped } from './links.js';
 
 const cat = 'dynamic-interactions';
-
-/** Old engines turn overflow-x: auto into a two-axis scroller; new ones keep overflow-y: visible. */
-function singleAxisScroll(): boolean {
-  if (supportsCondition('named-feature(single-axis-scroll-container)')) return true;
-  return probe('.t { overflow-x: auto; }', '<div class="t"></div>', (root) => {
-    const target = root.querySelector('.t');
-    return target !== null && getComputedStyle(target).overflowY === 'visible';
-  });
-}
 
 export const interactions2026: readonly Feature[] = [
   {
@@ -27,7 +17,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'css', source: 'dialog { overscroll-behavior: contain; }\n\ndialog::backdrop {\n  overflow: hidden;          /* makes it a scroll container */\n  overscroll-behavior: contain;\n}' },
     ],
     fallback: 'The page can still scroll when you scroll over the backdrop.',
-    detect: () => 'unknown',
     links: [wrapped(2026, 'respect-overscroll-behavior-on-non-scrollable-scroll-containers')],
   },
   {
@@ -42,7 +31,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'css', source: '.card {\n  timeline-trigger: --t view() entry 100% exit 0%;\n  animation: rise 0.35s ease-out both;\n  animation-trigger: --t play-forwards play-backwards;\n}\n\n@keyframes rise {\n  from { opacity: 0; translate: 0 2rem; }\n}' },
     ],
     fallback: 'The animation plays once on load, so every card is simply visible.',
-    detect: () => yesNo(knowsProperty('animation-trigger') && knowsProperty('timeline-trigger')),
     links: [wrapped(2026, 'scroll-triggered-animations')],
   },
   {
@@ -58,7 +46,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'css', source: 'html { container-type: scroll-state; }\n\nheader {\n  position: fixed; inset: 0 0 auto;\n  transition: translate 0.2s;\n\n  @container scroll-state(scrolled: bottom) {\n    translate: 0 -100%;\n  }\n}' },
     ],
     fallback: 'The header just stays in place.',
-    detect: () => (supportsDecl('container-type', 'scroll-state') ? 'unknown' : 'no'),
     links: [wrapped(2026, 'scroll-state-scrolled-support'), blog('https://developer.chrome.com/blog/css-scroll-state-queries')],
   },
   {
@@ -74,7 +61,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'js', source: "const list = document.querySelector('ul');\n\nif ('startViewTransition' in Element.prototype) {\n  list.startViewTransition(() => shuffle(list));\n} else {\n  shuffle(list);\n}" },
     ],
     fallback: 'This demo falls back to a whole-page transition, which covers the popover, or to an instant change.',
-    detect: () => yesNo(hasProp(globalThis.Element?.prototype, 'startViewTransition')),
     links: [wrapped(2026, 'element-scoped-view-transitions'), { label: 'view-transitions-mock', href: 'https://chrome.dev/view-transitions-mock/' }],
   },
   {
@@ -90,7 +76,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'js', source: "button.addEventListener('click', (event) => {\n  if (event.pseudoTarget?.type === '::after') {\n    console.log('Clicked the NEW tag');\n  }\n});" },
     ],
     fallback: 'pseudoTarget is undefined, so every click looks like it hit the button itself.',
-    detect: () => yesNo('CSSPseudoElement' in globalThis && hasProp(globalThis.UIEvent?.prototype, 'pseudoTarget')),
     links: [wrapped(2026, 'csspseudoelement-objects')],
   },
   {
@@ -106,7 +91,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'css', source: '.section { view-timeline: --chapter; }\n\n.bar { animation: grow linear both; animation-timeline: --chapter; }\n.bar-before { animation-range: scroll 0% entry 0%; }\n.bar-in     { animation-range: entry 0% exit 100%; }\n.bar-after  { animation-range: exit 100% scroll 100%; }' },
     ],
     fallback: 'Bars without a known range track only the section’s own visibility, so “before” and “after” misbehave.',
-    detect: () => yesNo(supportsDecl('animation-range', 'scroll 0% scroll 100%')),
     links: [wrapped(2026, 'the-named-timeline-range-scroll')],
   },
   {
@@ -122,7 +106,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'css', source: '.board {\n  overflow: auto;\n  overscroll-behavior: contain;\n  scroll-axis-lock: none;\n}' },
     ],
     fallback: 'Two-way scrolling still works, with the browser’s usual axis locking.',
-    detect: () => yesNo(supportsDecl('scroll-axis-lock', 'none')),
     links: [wrapped(2026, 'css-scroll-axis-lock')],
   },
   {
@@ -138,7 +121,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'css', source: '.carousel {\n  scroll-marker-group: before;       /* older browsers */\n  scroll-marker-group: before tabs;\n}' },
     ],
     fallback: 'Browsers that know the property but not the modes would drop the whole line, so always keep the plain version first.',
-    detect: () => yesNo(supportsDecl('scroll-marker-group', 'before tabs')),
     links: [wrapped(2026, 'scroll-marker-group-modes')],
   },
   {
@@ -147,16 +129,14 @@ export const interactions2026: readonly Feature[] = [
     category: cat,
     title: ':navigation-source',
     tagline: 'Style the link that started the page change.',
-    what: 'During a navigation, :navigation-source matches the clicked link or button. Combined with cross-page view transitions, only the clicked card gets a shared name and morphs into the next page.',
+    what: 'During a navigation, :navigation-source matches the clicked link or button. With cross-page view transitions, only the clicked card gets a shared name and morphs into the next page.',
     why: 'Grid-to-detail transitions need one rule instead of a unique transition name per card.',
     shipped: 'Chrome 156',
     code: [
       { lang: 'css', source: '@view-transition { navigation: auto; }\n\n:navigation-source img { view-transition-name: hero; }\n:navigation-source h3  { view-transition-name: title; }' },
     ],
     fallback: 'Pages cross-fade as usual, without the shared-element morph.',
-    detect: () => yesNo(supportsSelector(':navigation-source')),
-    explainOnly: 'This one needs two real pages to navigate between, so there’s no demo here. The CSS Wrapped section has a gallery you can click through.',
-    links: [wrapped(2026, 'css-navigation-source'), { label: 'Live gallery demo', href: 'https://codepen.io/editor/web-dot-dev/pen/01a207c1-c8b9-7d8c-9e52-4198ced244f8/cf32d24dea0b4d8c59650d1a056dff1f' }],
+    links: [wrapped(2026, 'css-navigation-source'), { label: 'Chrome’s full gallery demo', href: 'https://codepen.io/editor/web-dot-dev/pen/01a207c1-c8b9-7d8c-9e52-4198ced244f8/cf32d24dea0b4d8c59650d1a056dff1f' }],
   },
   {
     id: 'media-element-state-pseudo-classes',
@@ -170,8 +150,7 @@ export const interactions2026: readonly Feature[] = [
     code: [
       { lang: 'css', source: 'video:playing { border-color: var(--green); }\nvideo:paused  { border-color: var(--yellow); }\n\n.player:has(video:muted)::after { content: "MUTED"; }' },
     ],
-    fallback: 'The pills below stay grey. Older browsers need JavaScript event listeners.',
-    detect: () => yesNo(supportsSelector(':playing')),
+    fallback: 'The pills in the demo stay grey. Older browsers need JavaScript event listeners.',
     links: [wrapped(2026, 'media-element-state-pseudo-classes')],
   },
   {
@@ -187,7 +166,6 @@ export const interactions2026: readonly Feature[] = [
       { lang: 'css', source: '.table-wrapper { overflow: scroll clip; } /* sideways only */\n\nthead { position: sticky; top: 0; }          /* sticks to the page */\n:is(td, th):first-child { position: sticky; left: 0; } /* sticks to the wrapper */' },
     ],
     fallback: 'The wrapper becomes a two-way scroller, so the header sticks to the wrapper instead of the page.',
-    detect: () => yesNo(singleAxisScroll()),
     links: [wrapped(2026, 'single-axis-scroll-containers'), blog('https://developer.chrome.com/blog/single-axis-scroll-containers-ready-for-testing')],
   },
 ];

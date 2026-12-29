@@ -46,21 +46,6 @@ export function uid(prefix: string): string {
   return `${prefix}-${counter}`;
 }
 
-/** Loads a stylesheet once. */
-const loaded = new Map<string, Promise<void>>();
-export function loadStyles(href: string): Promise<void> {
-  const existing = loaded.get(href);
-  if (existing) return existing;
-  const link = el('link', { attrs: { rel: 'stylesheet', href } });
-  const ready = new Promise<void>((resolve) => {
-    link.addEventListener('load', () => resolve(), { once: true });
-    link.addEventListener('error', () => resolve(), { once: true });
-  });
-  document.head.append(link);
-  loaded.set(href, ready);
-  return ready;
-}
-
 export function prefersReducedMotion(): boolean {
   return matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

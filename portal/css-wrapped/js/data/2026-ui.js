@@ -1,4 +1,3 @@
-import { hasProp, supportsDecl, yesNo } from '../lib/support.js';
 import { wrapped } from './links.js';
 const cat = 'foundational-ui-components';
 export const ui2026 = [
@@ -14,7 +13,6 @@ export const ui2026 = [
             { lang: 'html', source: '<div focusgroup="toolbar wrap" aria-label="Text formatting">\n  <button type="button" aria-pressed="false">Bold</button>\n  <button type="button" aria-pressed="false">Italic</button>\n  <button type="button" aria-pressed="false">Underline</button>\n</div>\n\n<div focusgroup="radiogroup wrap nomemory" aria-label="Alignment">\n  <button type="button" aria-checked="true" focusgroupstart>Left</button>\n  <button type="button" aria-checked="false">Center</button>\n</div>' },
         ],
         fallback: 'Every button is its own Tab stop and arrows do nothing. This demo adds a small roving-tabindex script instead, as the CSS Wrapped page recommends.',
-        detect: () => yesNo(hasProp(globalThis.HTMLElement?.prototype, 'focusGroup')),
         links: [wrapped(2026, 'focusgroup'), { label: 'focusgroup polyfill', href: 'https://github.com/microsoft/polyfills/tree/main/packages/focusgroup' }],
     },
     {
@@ -30,7 +28,6 @@ export const ui2026 = [
             { lang: 'html', source: '<select class="listbox" multiple size="6">\n  <optgroup>\n    <legend>Layout</legend>\n    <option selected>border-shape</option>\n  </optgroup>\n</select>' },
         ],
         fallback: 'You get the classic system list box, which still works with mouse, keyboard and screen readers. The badge only checks for base-select, since there is no clean test for listbox mode yet.',
-        detect: () => yesNo(supportsDecl('appearance', 'base-select')),
         links: [wrapped(2026, 'customizable-select-listbox'), { label: 'CSSWG issue on detection', href: 'https://github.com/w3c/csswg-drafts/issues/14915' }],
     },
 ];

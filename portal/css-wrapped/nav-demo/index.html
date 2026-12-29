@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gallery demo</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Going back starts on the other page, so this side still needs a few lines.
+  addEventListener('pagereveal', async (event) => {
+    if (!event.viewTransition) return;
+    const pic = document.querySelector(`[data-c="${sessionStorage.getItem('cw-nav-demo')}"] .pic`);
+    if (!pic) return;
+    pic.style.viewTransitionName = 'pic';
+    await event.viewTransition.finished;
+    pic.style.viewTransitionName = '';
+  });
+</script>
+<ul class="grid">
+  <li><a class="tile" data-c="1" href="detail.html?c=1"><span class="pic"></span>Sunrise</a></li>
+  <li><a class="tile" data-c="2" href="detail.html?c=2"><span class="pic"></span>Harbor</a></li>
+  <li><a class="tile" data-c="3" href="detail.html?c=3"><span class="pic"></span>Meadow</a></li>
+  <li><a class="tile" data-c="4" href="detail.html?c=4"><span class="pic"></span>Dusk</a></li>
+</ul>
+</html>

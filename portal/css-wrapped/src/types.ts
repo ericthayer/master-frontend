@@ -40,11 +40,15 @@ export interface Feature {
   readonly code: readonly CodeSample[];
   /** What a browser without the feature does. */
   readonly fallback: string;
-  /** Runs in the reader's browser. */
-  readonly detect: () => Support;
-  /** Set when the demo can't be run on this page (explain-only card). */
-  readonly explainOnly?: string;
   readonly links: readonly FeatureLink[];
+}
+
+/** Longer notes shown on the feature's own page. */
+export interface FeatureDetail {
+  readonly uses: readonly string[];
+  readonly notes: readonly string[];
+  /** A question a designer can bring to their engineer. */
+  readonly ask: string;
 }
 
 /** Each demo module exports `mount`. Demos build trusted, static markup only. */

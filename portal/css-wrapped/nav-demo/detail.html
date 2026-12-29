@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gallery demo detail</title>
+<link rel="stylesheet" href="style.css">
+<div class="detail">
+  <a href="index.html">← Back to the gallery</a>
+  <div class="pic"></div>
+  <h1></h1>
+</div>
+<script>
+  const names = { 1: 'Sunrise', 2: 'Harbor', 3: 'Meadow', 4: 'Dusk' };
+  const c = new URLSearchParams(location.search).get('c');
+  const id = c in names ? c : '1';
+  document.querySelector('.detail').dataset.c = id;
+  document.querySelector('h1').textContent = names[id];
+  sessionStorage.setItem('cw-nav-demo', id);
+</script>
+</html>

@@ -1,5 +1,4 @@
 import type { Feature } from '../types.js';
-import { hasProp, supportsDecl, yesNo } from '../lib/support.js';
 import { blog, mdn, wrapped } from './links.js';
 
 const cat = 'customizable-components';
@@ -19,7 +18,6 @@ export const components2025: readonly Feature[] = [
       { lang: 'js', source: "card.addEventListener('command', (e) => {\n  if (e.command === '--celebrate') { /* … */ }\n});" },
     ],
     fallback: 'The buttons do nothing. This demo adds a few lines of JavaScript so it still works, the same idea as the official polyfill.',
-    detect: () => yesNo(hasProp(globalThis.HTMLButtonElement?.prototype, 'commandForElement')),
     links: [wrapped(2025, 'invoker-commands'), blog('https://developer.chrome.com/blog/command-and-commandfor'), mdn('Web/API/Invoker_Commands_API')],
   },
   {
@@ -35,7 +33,6 @@ export const components2025: readonly Feature[] = [
       { lang: 'html', source: '<dialog closedby="none">Only my buttons close me</dialog>\n<dialog closedby="closerequest">Esc closes me</dialog>\n<dialog closedby="any">Esc or a backdrop click closes me</dialog>' },
     ],
     fallback: 'The attribute is ignored. Modal dialogs still close with Esc, but clicking the backdrop does nothing.',
-    detect: () => yesNo(hasProp(globalThis.HTMLDialogElement?.prototype, 'closedBy')),
     links: [wrapped(2025, 'dialog-light-dismiss'), mdn('Web/API/HTMLDialogElement/closedBy')],
   },
   {
@@ -50,11 +47,6 @@ export const components2025: readonly Feature[] = [
       { lang: 'html', source: '<button popovertarget="menu">Open menu</button>\n<div id="menu" popover>…</div>\n\n<button interestfor="tip">What is this?</button>\n<div id="tip" popover="hint">A short tip.</div>' },
     ],
     fallback: 'The browser treats it as a manual popover: the menu stays open, but tapping outside doesn’t close the tip. The demo closes it with a timer.',
-    detect: () => {
-      const probe = document.createElement('div');
-      probe.setAttribute('popover', 'hint');
-      return yesNo(probe.popover === 'hint');
-    },
     links: [wrapped(2025, 'popover-hint'), blog('https://developer.chrome.com/blog/popover-hint'), mdn('Web/HTML/Global_attributes/popover')],
   },
   {
@@ -70,7 +62,6 @@ export const components2025: readonly Feature[] = [
       { lang: 'html', source: '<select>\n  <button><selectedcontent></selectedcontent></button>\n  <option><span class="icon">🔥</span> Ember\n    <span class="description">Fast and fiery</span></option>\n</select>' },
     ],
     fallback: 'You get the classic system dropdown with plain text options. Nothing breaks.',
-    detect: () => yesNo(supportsDecl('appearance', 'base-select')),
     links: [wrapped(2025, 'customizable-select'), blog('https://developer.chrome.com/blog/a-customizable-select'), mdn('Learn_web_development/Extensions/Forms/Customizable_select')],
   },
   {
@@ -85,7 +76,6 @@ export const components2025: readonly Feature[] = [
       { lang: 'css', source: '.carousel { scroll-marker-group: after; }\n\n.carousel::scroll-button(left)  { content: "⬅" / "Scroll left"; }\n.carousel::scroll-button(right) { content: "⮕" / "Scroll right"; }\n\n.carousel > li::scroll-marker {\n  content: "";\n  width: 1em; height: 1em;\n  border: 1px solid; border-radius: 50%;\n}\n.carousel > li::scroll-marker:target-current { background: currentColor; }' },
     ],
     fallback: 'You get a plain horizontal scroller with snap points and no arrows or dots.',
-    detect: () => yesNo(supportsDecl('scroll-marker-group', 'after')),
     links: [wrapped(2025, 'scroll-marker-button'), blog('https://developer.chrome.com/blog/carousels-with-css'), mdn('Web/CSS/Reference/Selectors/::scroll-button')],
   },
   {
@@ -100,7 +90,6 @@ export const components2025: readonly Feature[] = [
       { lang: 'css', source: '.toc { scroll-target-group: auto; }\n\n.toc a:target-current {\n  color: var(--accent);\n  font-weight: bold;\n}' },
     ],
     fallback: 'The links still jump to each section, but none of them highlight.',
-    detect: () => yesNo(supportsDecl('scroll-target-group', 'auto')),
     links: [wrapped(2025, 'scroll-target-group'), mdn('Web/CSS/Reference/Properties/scroll-target-group')],
   },
   {
@@ -115,7 +104,6 @@ export const components2025: readonly Feature[] = [
       { lang: 'css', source: '.tooltip {\n  position: absolute;\n  position-anchor: --trigger;\n  position-area: top;\n  position-try-fallbacks: flip-block;\n  container-type: anchored;\n}\n.tooltip::after { content: "▼"; }\n\n@container anchored(fallback: flip-block) {\n  .tooltip::after { content: "▲"; }\n}' },
     ],
     fallback: 'The tooltip still flips if anchor positioning works, but its arrow keeps pointing the old way.',
-    detect: () => yesNo(supportsDecl('container-type', 'anchored')),
     links: [wrapped(2025, 'anchored-container-queries'), blog('https://developer.chrome.com/blog/anchored-container-queries')],
   },
   {
@@ -131,7 +119,6 @@ export const components2025: readonly Feature[] = [
       { lang: 'css', source: '[interestfor] { interest-delay: 0.2s; }' },
     ],
     fallback: 'Nothing opens on hover. In this demo, a click opens the hint instead so you can still read it.',
-    detect: () => yesNo(hasProp(globalThis.HTMLButtonElement?.prototype, 'interestForElement')),
     links: [wrapped(2025, 'interest-invokers'), mdn('Web/API/Popover_API/Using_interest_invokers')],
   },
 ];

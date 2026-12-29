@@ -1,5 +1,4 @@
 import type { Feature } from '../types.js';
-import { hasProp, supportsCondition, supportsDecl, yesNo } from '../lib/support.js';
 import { wrapped } from './links.js';
 
 const cat = 'css-productivity';
@@ -15,7 +14,6 @@ export const productivity2026: readonly Feature[] = [
     why: 'Engineers can ship a newer design detail safely and give older browsers a planned fallback.',
     code: [{ lang: 'css', source: '@supports at-rule(@function) {\n  /* custom functions work here */\n}\n\n@supports named-feature(single-axis-scroll-container) {\n  /* sticky tables work here */\n}' }],
     fallback: 'Both checks count as false, so the styles inside never apply, even if the feature itself works.',
-    detect: () => yesNo(supportsCondition('at-rule(@media)') || supportsCondition('at-rule(@function)')),
     links: [wrapped(2026, 'better-feature-detection-with-at-rule-and-named-feature')],
   },
   {
@@ -28,7 +26,6 @@ export const productivity2026: readonly Feature[] = [
     why: 'Light and dark illustrations can live side by side in one declaration.',
     code: [{ lang: 'css', source: '.banner {\n  color-scheme: light dark;\n  background-image: light-dark(\n    linear-gradient(120deg, #9dd5ff, #fde293),\n    linear-gradient(120deg, #102a54, #4d3800)\n  );\n}' }],
     fallback: 'No image is drawn, so set a plain background first.',
-    detect: () => yesNo(supportsDecl('background-image', 'light-dark(linear-gradient(red, red), linear-gradient(red, red))')),
     links: [wrapped(2026, 'css-light-dark-with-image-values')],
   },
   {
@@ -42,7 +39,6 @@ export const productivity2026: readonly Feature[] = [
     shipped: 'all modern browsers',
     code: [{ lang: 'js', source: "box.addEventListener('animationstart', (event) => {\n  const { animation } = event;\n  console.log(animation.animationName, animation.playState);\n  animation.pause();\n});" }],
     fallback: 'event.animation is undefined, so the pause button does nothing.',
-    detect: () => yesNo(hasProp(globalThis.AnimationEvent?.prototype, 'animation')),
     links: [wrapped(2026, 'animationevent-animation')],
   },
   {
@@ -59,7 +55,6 @@ export const productivity2026: readonly Feature[] = [
       { lang: 'css', source: '::highlight(filter) {\n  background-color: #e3c8ff;\n  color: #3d1466;\n}' },
     ],
     fallback: 'The input works normally, without colored words.',
-    detect: () => yesNo(hasProp(globalThis.HTMLInputElement?.prototype, 'createValueRange')),
     links: [wrapped(2026, 'the-opaquerange-interface'), { label: '<rich-input> component', href: 'https://rich-input.netlify.app/' }],
   },
   {
@@ -72,7 +67,6 @@ export const productivity2026: readonly Feature[] = [
     why: 'Confetti, scattered photos and organic patterns stop looking copy-pasted.',
     code: [{ lang: 'css', source: '.box {\n  /* different for every box and property */\n  width: random(3rem, 7rem);\n  rotate: random(-12deg, 12deg);\n\n  /* same roll for every property on one box */\n  height: random(element-scoped, 3rem, 7rem);\n}' }],
     fallback: 'Every box keeps the same default size and angle.',
-    detect: () => yesNo(supportsDecl('width', 'random(1px, 2px)')),
     links: [wrapped(2026, 'css-random')],
   },
   {
@@ -86,7 +80,6 @@ export const productivity2026: readonly Feature[] = [
     shipped: 'all modern browsers',
     code: [{ lang: 'css', source: 'p { color: blue; }\n\np.special {\n  color: revert-rule; /* back to blue */\n  border: 1px solid;\n}' }],
     fallback: 'The declaration is ignored. The demo’s text then keeps the variant’s own color.',
-    detect: () => yesNo(supportsDecl('color', 'revert-rule')),
     links: [wrapped(2026, 'the-revert-rule-keyword')],
   },
 ];

@@ -1,4 +1,3 @@
-import { hasProp, yesNo } from '../lib/support.js';
 import { wrapped } from './links.js';
 const cat = 'evolving-next-gen-apis';
 export const nextgen2026 = [
@@ -12,10 +11,6 @@ export const nextgen2026 = [
         why: 'Skeleton screens and slow widgets can arrive in the best order for the reader, not the order the server finishes them.',
         code: [{ lang: 'html', source: '<h1>My article</h1>\n<?start name="widget">Loading…<?end>\n<p>More text…</p>\n\n<!-- later in the same page -->\n<template for="widget">\n  <div>The real widget</div>\n</template>' }],
         fallback: 'The placeholder stays put. Chrome’s team publishes a polyfill.',
-        detect: () => {
-            const doc = new DOMParser().parseFromString('<div><?start name="cw">wait<?end></div><template for="cw"><b>ok</b></template>', 'text/html');
-            return doc.querySelector('div > b') ? 'yes' : 'unknown';
-        },
         links: [wrapped(2026, 'out-of-order-streaming'), { label: 'template-for polyfill', href: 'https://github.com/GoogleChromeLabs/template-for-polyfill' }],
     },
     {
@@ -28,7 +23,6 @@ export const nextgen2026 = [
         why: 'User-written content like comments and bios can be shown with its formatting and without the security risk.',
         code: [{ lang: 'js', source: "const dirty = '<b>Hi</b> <img src=x onerror=alert(1)>';\n\n// Removes the unsafe parts\nbox.setHTML(dirty);" }],
         fallback: 'setHTML() is missing. This demo shows the input as plain text rather than inserting it unsafely.',
-        detect: () => yesNo(hasProp(globalThis.Element?.prototype, 'setHTML')),
         links: [wrapped(2026, 'renewed-html-insertion-streaming-methods'), { label: 'html-setters polyfill', href: 'https://github.com/GoogleChromeLabs/html-setters-polyfill' }],
     },
     {
@@ -45,7 +39,6 @@ export const nextgen2026 = [
             { lang: 'js', source: "canvas.addEventListener('paint', () => {\n  ctx.reset();\n  ctx.drawElementImage(card, 100, 50);\n});" },
         ],
         fallback: 'Canvas children stay hidden, so this demo shows the same form as normal HTML.',
-        detect: () => yesNo(hasProp(globalThis.HTMLCanvasElement?.prototype, 'content') && hasProp(globalThis.CanvasRenderingContext2D?.prototype, 'drawElementImage')),
         links: [wrapped(2026, 'html-in-canvas')],
     },
 ];

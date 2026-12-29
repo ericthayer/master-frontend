@@ -1,10 +1,5 @@
-import { hasProp, probe, supportsDecl, yesNo } from '../lib/support.js';
 import { blog, mdn, wrapped } from './links.js';
 const cat = 'optimized-ergonomics';
-function widthIs7(root) {
-    const target = root.querySelector('.t');
-    return target !== null && getComputedStyle(target).width === '7px';
-}
 export const ergonomics2025 = [
     {
         id: 'advanced-attr-function',
@@ -19,7 +14,6 @@ export const ergonomics2025 = [
             { lang: 'html', source: '<div class="stars" data-rating="3.5"></div>' },
         ],
         fallback: 'The stars stay empty. This demo still prints the number, because attr() in content works everywhere.',
-        detect: () => yesNo(supportsDecl('width', 'attr(data-x type(<length>), 1px)')),
         links: [wrapped(2025, 'advanced-attr-function'), blog('https://developer.chrome.com/blog/advanced-attr'), mdn('Web/CSS/attr')],
     },
     {
@@ -34,7 +28,6 @@ export const ergonomics2025 = [
             { lang: 'js', source: "banner.addEventListener('toggle', (event) => {\n  if (event.newState !== 'closed') return;\n  if (event.source === yesButton) { /* give a cookie */ }\n  if (event.source === noButton)  { /* no cookie */ }\n});" },
         ],
         fallback: 'event.source is undefined, so the log can only say the banner closed.',
-        detect: () => yesNo(hasProp(globalThis.ToggleEvent?.prototype, 'source')),
         links: [wrapped(2025, 'toggleevent-source'), mdn('Web/API/ToggleEvent/source')],
     },
     {
@@ -49,7 +42,6 @@ export const ergonomics2025 = [
             { lang: 'css', source: 'button, h1 {\n  text-box: trim-both cap alphabetic;\n}' },
         ],
         fallback: 'Text keeps the extra space from the font, so it sits a little low.',
-        detect: () => yesNo(supportsDecl('text-box', 'trim-both cap alphabetic')),
         links: [wrapped(2025, 'text-box-features'), blog('https://developer.chrome.com/blog/css-text-box-trim'), mdn('Web/CSS/Reference/Properties/text-box')],
     },
     {
@@ -64,7 +56,6 @@ export const ergonomics2025 = [
             { lang: 'css', source: '.flag {\n  --wave: 20px;\n  clip-path: shape(from 0% var(--wave),\n    curve to 100% var(--wave) with 25% 0% / 75% calc(var(--wave) * 2),\n    vline to calc(100% - var(--wave)),\n    curve to 0% calc(100% - var(--wave))\n      with 75% 100% / 25% calc(100% - var(--wave) * 2),\n    close);\n}' },
         ],
         fallback: 'The element stays a plain rectangle.',
-        detect: () => yesNo(supportsDecl('clip-path', 'shape(from 0 0, line to 100% 0, line to 0 100%, close)')),
         links: [wrapped(2025, 'shape-function'), blog('https://developer.chrome.com/blog/css-shape'), mdn('Web/CSS/basic-shape/shape')],
     },
     {
@@ -79,7 +70,6 @@ export const ergonomics2025 = [
             { lang: 'css', source: '.button {\n  padding: if(\n    style(--size: small): 4px 10px;\n    style(--size: large): 14px 28px;\n    else: 8px 16px\n  );\n}\n\n.layout {\n  flex-direction: if(media(orientation: landscape): row; else: column);\n}' },
         ],
         fallback: 'The whole declaration is ignored, so the button keeps its default padding.',
-        detect: () => yesNo(supportsDecl('color', 'if(else: red)')),
         links: [wrapped(2025, 'if-statements'), blog('https://developer.chrome.com/blog/if-article'), mdn('Web/CSS/Reference/Values/if')],
     },
     {
@@ -94,7 +84,6 @@ export const ergonomics2025 = [
             { lang: 'css', source: '@function --negate(--value) {\n  result: calc(-1 * var(--value));\n}\n\n@function --tint(--color, --amount: 20%) {\n  result: color-mix(in oklch, var(--color), white var(--amount));\n}\n\n.card { margin-top: --negate(1rem); background: --tint(teal, 70%); }' },
         ],
         fallback: 'Calls to the function are invalid, so those properties fall back to their defaults.',
-        detect: () => yesNo(probe('@function --cw-seven() { result: 7px; } .t { width: --cw-seven(); }', '<div class="t"></div>', widthIs7)),
         links: [wrapped(2025, 'custom-functions'), mdn('Web/CSS/Guides/Custom_functions_and_mixins/Using_custom_functions')],
     },
     {
@@ -110,7 +99,6 @@ export const ergonomics2025 = [
             { lang: 'css', source: '.card-container {\n  --rain: attr(data-rain type(<percentage>));\n}\n\n@container style(--rain > 45%) {\n  .weather-card { background: linear-gradient(140deg, #1d4ed8, #60a5fa); }\n}' },
         ],
         fallback: 'The cards keep one look no matter the value.',
-        detect: () => yesNo(probe("@property --cw-n { syntax: '<number>'; inherits: true; initial-value: 0; } .c { --cw-n: 50; } @container style(--cw-n > 10) { .t { width: 7px; } }", '<div class="c"><div class="t"></div></div>', widthIs7)),
         links: [wrapped(2025, 'expanded-range-syntax'), { label: 'Range syntax for style queries', href: 'https://una.im/range-style-queries' }],
     },
     {
@@ -125,7 +113,6 @@ export const ergonomics2025 = [
             { lang: 'css', source: '.panel {\n  margin: 1rem;\n  height: stretch; /* 100% would overflow by 2rem */\n}' },
         ],
         fallback: 'The stretch value is ignored, so the panel keeps its auto height.',
-        detect: () => yesNo(supportsDecl('width', 'stretch')),
         links: [wrapped(2025, 'stretch-sizing-keyword'), mdn('Web/CSS/Reference/Properties/width#stretch')],
     },
     {
@@ -140,7 +127,6 @@ export const ergonomics2025 = [
             { lang: 'css', source: '.tile {\n  border-radius: 32px;\n  corner-shape: squircle;\n}\n\n.ticket { border-radius: 16px; corner-shape: scoop; }\n.tag    { border-radius: 12px; corner-shape: bevel; }\n.custom { corner-shape: superellipse(3); }' },
         ],
         fallback: 'All corners stay round.',
-        detect: () => yesNo(supportsDecl('corner-shape', 'squircle')),
         links: [wrapped(2025, 'corner-shape'), mdn('Web/CSS/Reference/Properties/corner-shape')],
     },
 ];

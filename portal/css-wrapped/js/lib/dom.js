@@ -41,21 +41,6 @@ export function uid(prefix) {
     counter += 1;
     return `${prefix}-${counter}`;
 }
-/** Loads a stylesheet once. */
-const loaded = new Map();
-export function loadStyles(href) {
-    const existing = loaded.get(href);
-    if (existing)
-        return existing;
-    const link = el('link', { attrs: { rel: 'stylesheet', href } });
-    const ready = new Promise((resolve) => {
-        link.addEventListener('load', () => resolve(), { once: true });
-        link.addEventListener('error', () => resolve(), { once: true });
-    });
-    document.head.append(link);
-    loaded.set(href, ready);
-    return ready;
-}
 export function prefersReducedMotion() {
     return matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

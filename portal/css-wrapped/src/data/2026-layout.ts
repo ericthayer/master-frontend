@@ -1,23 +1,7 @@
 import type { Feature } from '../types.js';
-import { probe, supportsCondition, supportsDecl, yesNo } from '../lib/support.js';
 import { wrapped } from './links.js';
 
 const cat = 'layout-typography';
-
-/** Moves an anchor with a transform, then checks that the tethered box followed. */
-function anchorsFollowTransforms(): boolean {
-  if (supportsCondition('named-feature(anchor-position-follows-transforms)')) return true;
-  if (!supportsDecl('position-area', 'right')) return false;
-  return probe(
-    '.a { position: absolute; left: 0; top: 0; width: 20px; height: 20px; anchor-name: --cw-probe; transform: translateX(120px); } .b { position: absolute; width: 10px; height: 10px; position-anchor: --cw-probe; left: anchor(right); top: 0; }',
-    '<div class="a"></div><div class="b"></div>',
-    (root) => {
-      const a = root.querySelector('.a')?.getBoundingClientRect();
-      const b = root.querySelector('.b')?.getBoundingClientRect();
-      return a !== undefined && b !== undefined && Math.abs(b.left - a.right) < 2;
-    },
-  );
-}
 
 export const layout2026: readonly Feature[] = [
   {
@@ -31,7 +15,6 @@ export const layout2026: readonly Feature[] = [
     shipped: 'Chrome 144',
     code: [{ lang: 'css', source: '.anchor {\n  anchor-name: --pin;\n  transform: translateX(120px) scale(1.4);\n}\n\n.tooltip {\n  position: absolute;\n  position-anchor: --pin;\n  position-area: top; /* follows the transformed box */\n}' }],
     fallback: 'The label stays where the anchor was before it moved.',
-    detect: () => yesNo(anchorsFollowTransforms()),
     links: [wrapped(2026, 'css-anchor-positioning-with-transforms')],
   },
   {
@@ -45,7 +28,6 @@ export const layout2026: readonly Feature[] = [
     shipped: 'Chrome 145',
     code: [{ lang: 'css', source: '.article {\n  columns: 9rem;\n  column-height: 10rem;\n  column-wrap: wrap;\n  gap: 2rem 1rem; /* row gap, column gap */\n}' }],
     fallback: 'You get one tall set of columns, which still reads fine.',
-    detect: () => yesNo(supportsDecl('column-wrap', 'wrap')),
     links: [wrapped(2026, 'column-wrapping-for-multicol')],
   },
   {
@@ -62,7 +44,6 @@ export const layout2026: readonly Feature[] = [
       { lang: 'css', source: '/* Leave :root without a font-size, then size in rem */\nh1 { font-size: 1.85rem; }' },
     ],
     fallback: 'The tag is ignored and mobile text stays at the browser’s default size.',
-    detect: () => 'unknown',
     links: [wrapped(2026, 'meta-name-text-scale'), { label: 'Font size usage data', href: 'https://appt.org/en/stats/font-size' }],
   },
   {
@@ -75,7 +56,6 @@ export const layout2026: readonly Feature[] = [
     why: 'Speech bubbles, chevron steps and badges can keep real borders and shadows, including dashed ones.',
     code: [{ lang: 'css', source: '.chevron {\n  border: 3px dashed rebeccapurple;\n  border-shape: shape(from top left,\n    hline to calc(100% - 1.5rem),\n    line to right center,\n    line to calc(100% - 1.5rem) bottom,\n    hline to left,\n    close);\n}' }],
     fallback: 'The element keeps a normal rectangular border.',
-    detect: () => yesNo(supportsDecl('border-shape', 'circle()')),
     links: [wrapped(2026, 'css-border-shape')],
   },
   {
@@ -89,7 +69,6 @@ export const layout2026: readonly Feature[] = [
     shipped: 'Chrome 147, now in all modern browsers',
     code: [{ lang: 'css', source: '.button {\n  background: var(--brand);\n  color: contrast-color(var(--brand));\n}' }],
     fallback: 'The text keeps its default color, which may be hard to read.',
-    detect: () => yesNo(supportsDecl('color', 'contrast-color(red)')),
     links: [wrapped(2026, 'css-contrast-color'), { label: 'Advanced contrast-color()', href: 'https://una.im/advanced-contrast-color' }],
   },
   {
@@ -103,7 +82,6 @@ export const layout2026: readonly Feature[] = [
     shipped: 'Chrome 149',
     code: [{ lang: 'css', source: '.grid {\n  display: grid;\n  gap: 1rem;\n  column-rule: 1px solid #ccc;\n  row-rule: 2px dashed #999;\n  rule-break: intersection;\n  rule-inset: 4px;\n}' }],
     fallback: 'The gaps stay empty and the layout doesn’t change.',
-    detect: () => yesNo(supportsDecl('row-rule', '1px solid red')),
     links: [wrapped(2026, 'css-gap-decorations'), { label: 'Microsoft Edge playground', href: 'https://microsoftedge.github.io/Demos/css-gap-decorations/playground.html' }],
   },
   {
@@ -117,7 +95,6 @@ export const layout2026: readonly Feature[] = [
     shipped: 'Chrome 150',
     code: [{ lang: 'css', source: 'h1 { text-fit: grow; }\n.poster { text-fit: grow per-line-all 200%; }\n.card-title { text-fit: shrink 60%; }' }],
     fallback: 'Text keeps its normal font size.',
-    detect: () => yesNo(supportsDecl('text-fit', 'grow')),
     links: [wrapped(2026, 'css-text-fit-property'), { label: 'Fit-to-width workaround', href: 'https://kizu.dev/fit-to-width/' }],
   },
   {
@@ -131,7 +108,6 @@ export const layout2026: readonly Feature[] = [
     shipped: 'Chrome 150',
     code: [{ lang: 'css', source: '.tags {\n  display: flex;\n  flex-wrap: wrap;    /* fallback */\n  flex-wrap: balance;\n  gap: 0.5rem;\n}' }],
     fallback: 'Items wrap as usual, with a short last row.',
-    detect: () => yesNo(supportsDecl('flex-wrap', 'balance')),
     links: [wrapped(2026, 'css-flex-wrap-balance')],
   },
   {
@@ -145,7 +121,6 @@ export const layout2026: readonly Feature[] = [
     shipped: 'Chrome 152',
     code: [{ lang: 'css', source: '.card {\n  background: alpha(from var(--brand) / 50%);\n  border-color: alpha(from var(--brand) / calc(alpha * 0.25));\n}' }],
     fallback: 'The tints don’t draw. color-mix() or relative colors do the same job today.',
-    detect: () => yesNo(supportsDecl('color', 'alpha(from red / 50%)')),
     links: [wrapped(2026, 'color-alpha-function')],
   },
   {
@@ -161,7 +136,6 @@ export const layout2026: readonly Feature[] = [
       { lang: 'html', source: '<!-- inside the embedded page -->\n<meta name="responsive-embedded-sizing"\n  content="allow-origins=https://your-site.example">' },
     ],
     fallback: 'The iframe keeps a fixed height and scrolls inside.',
-    detect: () => yesNo(supportsDecl('frame-sizing', 'content-height')),
     links: [wrapped(2026, 'responsively-sized-iframes')],
   },
   {
@@ -175,7 +149,6 @@ export const layout2026: readonly Feature[] = [
     shipped: 'Chrome 155',
     code: [{ lang: 'css', source: '.card {\n  padding: 1.5rem;\n  margin-trim: block;\n}' }],
     fallback: 'The extra margins stay, so the card looks taller than planned.',
-    detect: () => yesNo(supportsDecl('margin-trim', 'block')),
     links: [wrapped(2026, 'css-margin-trim')],
   },
 ];

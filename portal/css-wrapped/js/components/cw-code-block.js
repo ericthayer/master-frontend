@@ -1,36 +1,26 @@
-import { highlight } from '../lib/highlight.js';
+/** <cw-code-block>: adds a copy button to a pre-rendered code sample. */
 import { el } from '../lib/dom.js';
-const LABELS = { css: 'CSS', html: 'HTML', js: 'JavaScript' };
 export class CwCodeBlock extends HTMLElement {
-    #source = '';
-    #lang = 'css';
-    set source(value) {
-        this.#source = value;
-        if (this.isConnected)
-            this.#render();
-    }
-    set lang(value) {
-        this.#lang = value;
-    }
     connectedCallback() {
-        this.#render();
-    }
-    #render() {
-        const header = el('div', { className: 'code-head' });
-        const label = el('span', { className: 'code-lang', text: LABELS[this.#lang] });
-        const copy = el('button', { className: 'btn btn--ghost code-copy', text: 'Copy', attrs: { type: 'button' } });
-        const status = el('span', { className: 'visually-hidden', attrs: { 'aria-live': 'polite' } });
-        copy.setAttribute('aria-label', `Copy ${LABELS[this.#lang]} code`);
+        const head = this.querySelector('.code-head');
+        const source = this.querySelector('code')?.textContent ?? '';
+        if (!head || !navigator.clipboard || head.querySelector('button'))
+            return;
+        const label = head.textContent?.trim() ?? '';
+        const copy = el('button', { className: 'btn btn--ghost code-copy', text: 'Copy', attrs: { type: 'button', 'aria-label': `Copy ${label} code` } });
+        const status = el('span', { className: 'visually-hidden', attrs: { role: 'status' } });
+        const report = (text) => {
+            copy.textContent = text;
+            status.textContent = text;
+            window.setTimeout(() => {
+                copy.textContent = 'Copy';
+                status.textContent = '';
+            }, 1600);
+        };
         copy.addEventListener('click', () => {
-            void navigator.clipboard?.writeText(this.#source).then(() => { copy.textContent = 'Copied'; status.textContent = 'Code copied'; }, () => { copy.textContent = 'Copy failed'; });
-            window.setTimeout(() => { copy.textContent = 'Copy'; }, 1600);
+            void navigator.clipboard.writeText(source).then(() => report('Copied'), () => report('Copy failed'));
         });
-        header.append(label, copy, status);
-        const pre = el('pre', { attrs: { tabindex: '0', 'aria-label': `${LABELS[this.#lang]} example` } });
-        const code = el('code');
-        code.append(highlight(this.#source, this.#lang));
-        pre.append(code);
-        this.replaceChildren(header, pre);
+        head.append(copy, status);
     }
 }
 customElements.define('cw-code-block', CwCodeBlock);

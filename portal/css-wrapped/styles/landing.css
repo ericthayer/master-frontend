@@ -1,0 +1,89 @@
+/* Landing page: intro, filter bar and the card gallery. */
+.page-head { display: grid; gap: var(--space-3); padding-block-end: var(--space-6); }
+.page-head h1 { font-size: var(--step-4); }
+.page-lede { max-inline-size: 60ch; color: var(--fg-muted); font-size: var(--step-1); }
+.page-summary { min-block-size: 3.2em; /* room for two lines, so nothing jumps when the count arrives */ color: var(--fg-muted); }
+.page-summary strong { color: var(--accent); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--border);
+}
+@media (scripting: none) {
+  .filters, .page-summary { display: none; }
+}
+.segmented {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+}
+.segmented label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 42px;
+  padding-inline: var(--space-4);
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+}
+.segmented label + label { border-inline-start: 1px solid var(--border-strong); }
+.segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.segmented label:has(:checked) { background: var(--accent-soft); color: var(--accent); }
+.segmented label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+@supports not selector(:has(*)) {
+  .segmented input { position: static; opacity: 1; }
+}
+.filters-search { flex: 1 1 14rem; max-inline-size: 24rem; }
+.filters-search input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 16px; /* stops iOS zooming on focus */
+}
+.filters-search input::placeholder { color: var(--fg-muted); opacity: 1; }
+.filters-check { display: flex; gap: var(--space-2); align-items: center; min-block-size: 44px; font-size: var(--step--1); }
+.filters-check input { inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--accent); }
+.filters-count { min-inline-size: 9em; text-align: end; margin-inline-start: auto; font-size: var(--step--1); color: var(--fg-muted); }
+
+.category { padding-block-start: var(--space-7); }
+.category-head { display: grid; gap: var(--space-1); margin-block-end: var(--space-5); }
+.category-head h2 { font-size: var(--step-3); }
+.category-head p { color: var(--fg-muted); }
+.category-head .category-year { color: var(--art); font-weight: 600; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container page (min-width: 700px) {
+  .page-summary { min-block-size: 1.6em; }
+}
+/* Phones: two pictures per row. The tagline waits on the feature page. */
+@container page (max-width: 560px) {
+  .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .card-grid .card-body { padding: var(--space-3); }
+  .card-grid .card-title { font-size: var(--step-0); hyphens: auto; }
+  .card-grid .card-tagline { display: none; }
+  .card-grid .card-body { grid-template-rows: 1fr auto; }
+}
+@container page (max-width: 260px) {
+  .card-grid { grid-template-columns: minmax(0, 1fr); }
+}

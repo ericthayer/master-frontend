@@ -1,7 +1,12 @@
-/** Tiny syntax highlighter. Builds spans with textContent, never innerHTML. */
+/** Tiny syntax tokenizer. Runs when pages are generated, so readers download no highlighter. */
 import type { CodeLang } from '../types.js';
 
 type TokenKind = 'com' | 'str' | 'kw' | 'tag' | 'attr' | 'prop' | 'num' | 'fn';
+
+export interface Token {
+  readonly kind: TokenKind | 'plain';
+  readonly text: string;
+}
 
 interface Rule {
   readonly kind: TokenKind;
@@ -32,22 +37,17 @@ const RULES: Record<CodeLang, readonly Rule[]> = {
   ],
 };
 
-export function highlight(source: string, lang: CodeLang): DocumentFragment {
-  const out = document.createDocumentFragment();
+export function tokenize(source: string, lang: CodeLang): Token[] {
+  const out: Token[] = [];
   const rules = RULES[lang];
   const combined = new RegExp(rules.map((r) => `(${r.re.source})`).join('|'), 'g');
   let last = 0;
   for (const match of source.matchAll(combined)) {
-    const index = match.index ?? 0;
-    if (index > last) out.append(source.slice(last, index));
-    const groupIndex = match.slice(1).findIndex((g) => g !== undefined);
-    const rule = rules[groupIndex];
-    const span = document.createElement('span');
-    span.className = `tok-${rule ? rule.kind : 'plain'}`;
-    span.textContent = match[0];
-    out.append(span);
-    last = index + match[0].length;
+    if (match.index > last) out.push({ kind: 'plain', text: source.slice(last, match.index) });
+    const rule = rules[match.slice(1).findIndex((g) => g !== undefined)];
+    out.push({ kind: rule?.kind ?? 'plain', text: match[0] });
+    last = match.index + match[0].length;
   }
-  if (last < source.length) out.append(source.slice(last));
+  if (last < source.length) out.push({ kind: 'plain', text: source.slice(last) });
   return out;
 }

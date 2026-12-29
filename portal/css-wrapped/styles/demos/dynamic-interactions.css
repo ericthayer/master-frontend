@@ -95,3 +95,6 @@
 [data-demo="single-axis-scroll-containers"] thead { position: sticky; inset-block-start: 0; z-index: 2; }
 [data-demo="single-axis-scroll-containers"] thead th { background: var(--surface-3); }
 [data-demo="single-axis-scroll-containers"] :is(th, td):first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-inline-size: 4.5rem; background: var(--surface-3); }
+
+/* :navigation-source */
+[data-demo="css-navigation-source"] iframe { display: block; inline-size: 100%; block-size: 19rem; border: 1px solid var(--border-strong); border-radius: var(--radius-s); }

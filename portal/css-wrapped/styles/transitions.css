@@ -1,0 +1,22 @@
+/*
+ * Page transitions between a card and its feature page. The browser does the work, with no library.
+ * The opt-in sits inside the motion query, so people who ask for reduced motion get a plain, instant page load.
+ * Browsers without cross-page view transitions also load the page as usual.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: page;
+  }
+
+  /* Scoped to page changes, so demos that run their own view transitions stay untouched. */
+  html:active-view-transition-type(page) .hero .media { view-transition-name: cw-media; }
+
+  html:active-view-transition-type(page)::view-transition-group(cw-media) {
+    animation-duration: 0.32s;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+  }
+  html:active-view-transition-type(page)::view-transition-image-pair(cw-media) { overflow: clip; border-radius: var(--radius-m); }
+  html:active-view-transition-type(page)::view-transition-old(root) { animation-duration: 0.14s; }
+  html:active-view-transition-type(page)::view-transition-new(root) { animation-duration: 0.28s; }
+}

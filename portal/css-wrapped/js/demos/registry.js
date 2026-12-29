@@ -13,6 +13,7 @@ export const demoLoaders = {
     'css-gap-decorations': () => import('./css-gap-decorations.js'),
     'css-light-dark-with-image-values': () => import('./css-light-dark-with-image-values.js'),
     'css-margin-trim': () => import('./css-margin-trim.js'),
+    'css-navigation-source': () => import('./css-navigation-source.js'),
     'css-random': () => import('./css-random.js'),
     'css-scroll-axis-lock': () => import('./css-scroll-axis-lock.js'),
     'css-text-fit-property': () => import('./css-text-fit-property.js'),
