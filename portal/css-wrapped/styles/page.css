@@ -1,0 +1,33 @@
+/* Page frame shared by the landing page and the feature pages. Uses the portal's tokens. */
+body {
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 32px 32px,
+    var(--bg);
+}
+.shell {
+  display: block;
+  max-inline-size: 1280px;
+  margin-inline: auto;
+  padding: var(--space-5) clamp(var(--space-4), 3vw, var(--space-7));
+  container: page / inline-size;
+}
+.page-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin-block-end: var(--space-5);
+  font-size: var(--step--1);
+  color: var(--fg-muted);
+}
+.page-crumbs a { display: inline-flex; min-block-size: 24px; align-items: center; }
+.page-crumbs span { display: inline-flex; align-items: center; }
+main:focus { outline: none; }
+.page-foot {
+  margin-block-start: var(--space-7);
+  padding-block: var(--space-5);
+  border-block-start: 1px solid var(--border);
+  color: var(--fg-muted);
+  font-size: var(--step--1);
+}
+[hidden] { display: none !important; }

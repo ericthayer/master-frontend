@@ -1,0 +1,100 @@
+/* Demos: CSS Wrapped 2026, Dynamic interactions */
+
+.osb-dialog { overflow: auto; }
+.osb-dialog > * + * { margin-block-start: var(--space-3); }
+.osb-dialog.is-contained { overscroll-behavior: contain; }
+.osb-dialog.is-contained::backdrop { overflow: hidden; overscroll-behavior: contain; }
+
+/* Scroll-triggered animations. The trigger sits on a still wrapper so movement can't retrigger it. */
+[data-demo="scroll-triggered-animations"] .sta-scroller { block-size: 17rem; overflow-y: auto; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); }
+[data-demo="scroll-triggered-animations"] ul { display: grid; gap: var(--space-4); margin: 9rem 0 3rem; padding: 0; list-style: none; }
+[data-demo="scroll-triggered-animations"] .sta-track { timeline-trigger: --sta view() entry 100% exit 0%; trigger-scope: --sta; }
+[data-demo="scroll-triggered-animations"] .sta-card {
+  padding: var(--space-5);
+  border-radius: var(--radius-m);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  animation: sta-rise 0.45s ease-out both;
+  animation-trigger: --sta play-forwards play-backwards;
+}
+@keyframes sta-rise { from { opacity: 0; translate: 3rem 0; } }
+
+/* Hidey bar */
+[data-demo="scroll-state-scrolled-support"] .sss-scroller { container-type: scroll-state; block-size: 16rem; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); }
+[data-demo="scroll-state-scrolled-support"] .sss-bar { position: sticky; inset-block-start: 0; z-index: 1; padding: var(--space-3); background: var(--accent); color: var(--accent-ink); font-weight: 700; transition: translate 0.25s; }
+@container scroll-state(scrolled: bottom) {
+  [data-demo="scroll-state-scrolled-support"] .sss-bar { translate: 0 -100%; }
+}
+[data-demo="scroll-state-scrolled-support"] .sss-body { display: grid; gap: var(--space-4); padding: var(--space-3); }
+
+/* Element-scoped view transitions */
+[data-demo="element-scoped-view-transitions"] .esv-list { display: grid; gap: var(--space-2); block-size: 13rem; overflow: auto; margin: 0; padding: var(--space-2); list-style: none; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); }
+[data-demo="element-scoped-view-transitions"] .esv-list li { view-transition-name: match-element; view-transition-class: esv-item; padding: var(--space-3); border-radius: var(--radius-s); background: var(--surface-3); font-weight: 600; }
+::view-transition-group(*.esv-item) { animation-duration: 0.8s; }
+[data-demo="element-scoped-view-transitions"] .esv-pop { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+@supports (position-area: center) {
+  [data-demo="element-scoped-view-transitions"] .esv-pop { inset: auto; margin: 3rem 0 0; position-area: bottom; }
+}
+
+/* CSSPseudoElement */
+[data-demo="csspseudoelement-objects"] .cpe-stage { padding: var(--space-5); }
+[data-demo="csspseudoelement-objects"] .cpe-button { position: relative; display: inline-flex; align-items: center; gap: var(--space-3); min-block-size: 56px; padding: 0 var(--space-6) 0 var(--space-4); border: 1px solid var(--border-strong); border-radius: var(--radius-m); background: var(--surface); font-size: var(--step-1); font-weight: 700; cursor: pointer; }
+[data-demo="csspseudoelement-objects"] .cpe-button::before { content: "★"; color: var(--warn); font-size: 1.8rem; }
+[data-demo="csspseudoelement-objects"] .cpe-button::after { content: "NEW"; position: absolute; inset: -14px -18px auto auto; padding: 4px 8px; border-radius: 6px; background: var(--danger); color: #0d1113; font-size: 0.8rem; }
+
+/* Named range: scroll */
+[data-demo="the-named-timeline-range-scroll"] .ntr-root { timeline-scope: --ntr; display: grid; gap: var(--space-3); }
+[data-demo="the-named-timeline-range-scroll"] .ntr-bars { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-3); align-items: center; font-size: var(--step--1); }
+[data-demo="the-named-timeline-range-scroll"] .ntr-bar { block-size: 10px; border-radius: 5px; background: var(--accent); transform-origin: left; animation: ntr-grow linear both; animation-timeline: --ntr; }
+[data-demo="the-named-timeline-range-scroll"] .ntr-before { animation-range: scroll 0% entry 0%; }
+[data-demo="the-named-timeline-range-scroll"] .ntr-in { animation-range: entry 0% exit 100%; }
+[data-demo="the-named-timeline-range-scroll"] .ntr-after { animation-range: exit 100% scroll 100%; }
+@keyframes ntr-grow { from { scale: 0 1; } to { scale: 1 1; } }
+[data-demo="the-named-timeline-range-scroll"] .ntr-scroller { block-size: 13rem; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); }
+[data-demo="the-named-timeline-range-scroll"] .ntr-pad { display: grid; place-items: center; block-size: 26rem; color: var(--fg-muted); }
+[data-demo="the-named-timeline-range-scroll"] .ntr-section { view-timeline: --ntr; display: grid; place-items: center; block-size: 9rem; background: var(--accent-soft); border-block: 2px solid var(--accent); font-weight: 700; }
+
+/* scroll-axis-lock */
+[data-demo="css-scroll-axis-lock"] .sal-board { block-size: 15rem; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--border); border-radius: var(--radius-s); }
+[data-demo="css-scroll-axis-lock"] .sal-canvas { display: grid; place-items: center; inline-size: 1400px; block-size: 1100px; background: repeating-conic-gradient(var(--surface-3) 0 25%, var(--surface) 0 50%) 0 0 / 80px 80px; font-weight: 700; }
+[data-demo="css-scroll-axis-lock"] .sal-canvas span { position: sticky; inset-inline: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-s); background: var(--bg); }
+
+/* Marker group modes */
+[data-demo="scroll-marker-group-modes"] .smg-carousel { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-marker-group: before; }
+[data-demo="scroll-marker-group-modes"] .smg-carousel[data-mode="tabs"] { scroll-marker-group: before tabs; }
+[data-demo="scroll-marker-group-modes"] .smg-carousel[data-mode="links"] { scroll-marker-group: before links; }
+[data-demo="scroll-marker-group-modes"] .smg-carousel::scroll-marker-group { display: flex; align-items: center; gap: var(--space-2); block-size: 3.5rem; padding-inline: 4px; }
+[data-demo="scroll-marker-group-modes"] .smg-slide { scroll-snap-align: center; display: grid; gap: var(--space-3); place-content: center; justify-items: center; min-block-size: 9rem; border-radius: var(--radius-m); background: var(--surface); }
+[data-demo="scroll-marker-group-modes"] .smg-slide::scroll-marker { content: attr(data-label); padding: var(--space-2) var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-s); color: var(--fg); font-size: var(--step--1); font-weight: 600; text-decoration: none; }
+[data-demo="scroll-marker-group-modes"] .smg-slide::scroll-marker:target-current { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+[data-demo="scroll-marker-group-modes"] .smg-slide::scroll-marker:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Media states */
+[data-demo="media-element-state-pseudo-classes"] .mes-player { display: grid; gap: var(--space-3); padding: var(--space-3); border: 3px solid var(--border-strong); border-radius: var(--radius-m); }
+[data-demo="media-element-state-pseudo-classes"] audio { inline-size: 100%; }
+[data-demo="media-element-state-pseudo-classes"] .mes-player:has(audio:playing) { border-color: var(--ok); }
+[data-demo="media-element-state-pseudo-classes"] .mes-player:has(audio:paused) { border-color: var(--warn); }
+[data-demo="media-element-state-pseudo-classes"] .mes-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--step--1); }
+[data-demo="media-element-state-pseudo-classes"] .mes-pills li { padding: 0.2em 0.7em; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--fg-muted); }
+[data-demo="media-element-state-pseudo-classes"] :is(
+  .mes-player:has(audio:playing) .mes-playing,
+  .mes-player:has(audio:paused) .mes-paused,
+  .mes-player:has(audio:seeking) .mes-seeking,
+  .mes-player:has(audio:buffering) .mes-buffering,
+  .mes-player:has(audio:stalled) .mes-stalled,
+  .mes-player:has(audio:muted) .mes-muted,
+  .mes-player:has(audio:volume-locked) .mes-volume-locked
+) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+/* Single-axis scroll */
+[data-demo="single-axis-scroll-containers"] .sas-wrapper { overflow: scroll clip; border: 1px solid var(--border); border-radius: var(--radius-s); background: var(--surface); }
+[data-demo="single-axis-scroll-containers"] table { border-collapse: separate; border-spacing: 0; font-size: var(--step--1); }
+[data-demo="single-axis-scroll-containers"] :is(th, td) { min-inline-size: 7rem; padding: var(--space-3); border-block-end: 1px solid var(--border); background: var(--surface); text-align: start; white-space: nowrap; }
+[data-demo="single-axis-scroll-containers"] thead { position: sticky; inset-block-start: 0; z-index: 2; }
+[data-demo="single-axis-scroll-containers"] thead th { background: var(--surface-3); }
+[data-demo="single-axis-scroll-containers"] :is(th, td):first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-inline-size: 4.5rem; background: var(--surface-3); }
+
+/* :navigation-source */
+[data-demo="css-navigation-source"] iframe { display: block; inline-size: 100%; block-size: 19rem; border: 1px solid var(--border-strong); border-radius: var(--radius-s); }
