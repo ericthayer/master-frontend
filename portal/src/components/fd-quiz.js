@@ -29,7 +29,7 @@ export class FdQuiz extends HTMLElement {
       h("input", { type: "radio", name: id, id: `${id}-${i}`, value: String(i) }),
       h("span", { text }),
     ]));
-    const submit = h("button", { type: "submit", class: "btn btn--primary" }, ["Check answer"]);
+    const submit = h("button", { type: "submit", class: "btn" }, ["Check answer"]);
     const form = h("form", { class: "quiz", "aria-describedby": `${id}-fb` }, [
       h("fieldset", {}, [
         h("legend", {}, [h("span", { class: "eyebrow", text: "Quick check" }), h("span", { class: "quiz__q" }, [inline(data.q)])]),

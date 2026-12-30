@@ -63,6 +63,9 @@
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
+  /* Rhythm: groups sit closer than sections, so spacing reads as hierarchy */
+  --space-group: var(--space-4);
+  --space-section: clamp(3rem, 2.5rem + 1.2vw, 3.5rem);
   --radius-s: 6px;
   --radius-m: 10px;
   --sidebar-w: 264px;
