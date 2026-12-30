@@ -6,6 +6,7 @@ import { modules, lessonKey, totalLessons, totalMinutes, flatLessons } from "../
 import { moduleStats } from "./module-stats.js";
 
 const ARROW = "M5 12h14|M13 6l6 6-6 6";
+const GALLERY = "M4 4h7v7H4z|M13 4h7v7h-7z|M4 13h7v7H4z|M16.5 13v7|M13 16.5h7";
 const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 
 /** Dashboard hub: progress summary, next lesson, and the ordered learning path. */
@@ -96,7 +97,24 @@ export class FdHome extends HTMLElement {
       h("ol", { class: "mgrid" }, cards),
     ]);
 
-    this.replaceChildren(h("div", { class: "page" }, [hero, status, path]));
+    const explore = h("section", { class: "path", "aria-labelledby": "explore-title" }, [
+      h("div", { class: "section-head" }, [
+        h("h2", { id: "explore-title", text: "Explore" }),
+        h("p", { text: "Not a lesson. Browse it whenever you want to see what CSS can do now." }),
+      ]),
+      h("ul", { class: "mgrid" }, [
+        h("li", {}, [
+          h("a", { class: "mcard", href: "css-wrapped/", style: "--mhue:var(--hue-comp)" }, [
+            h("div", { class: "mcard__top" }, [h("span", { class: "mcard__icon" }, [icon(GALLERY)])]),
+            h("h3", { class: "mcard__title", text: "CSS Wrapped" }),
+            h("p", { class: "mcard__tag", text: "A visual gallery of the new CSS features from 2025 and 2026, each with a demo to play with." }),
+            h("div", { class: "mcard__foot" }, [h("span", { class: "mcard__meta", text: "55 live demos" })]),
+          ]),
+        ]),
+      ]),
+    ]);
+
+    this.replaceChildren(h("div", { class: "page" }, [hero, status, path, explore]));
   }
 }
 
