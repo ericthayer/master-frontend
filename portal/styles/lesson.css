@@ -134,6 +134,23 @@
 .pg { display: grid; border: 1px solid var(--border-strong); border-radius: var(--radius-m); background: var(--surface); overflow: hidden; container-type: inline-size; }
 .pg__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-3); padding: var(--space-4) var(--space-5); border-bottom: 1px solid var(--border); }
 .pg__head > div { flex: 1 1 280px; min-width: 0; }
+.pg__head > .pg__actions { flex: none; display: flex; gap: var(--space-1); }
+
+/* Full screen: the card becomes a fixed overlay; editors and preview share the height */
+.has-full { overflow: hidden; }
+.pg[data-full] {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 0;
+  border-radius: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.pg[data-full] .pg__body { min-height: 0; grid-auto-rows: minmax(0, 1fr); }
+.pg[data-full] .pg__editors { grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+.pg[data-full] .pg__field, .pg[data-full] .ed { min-height: 0; }
+.pg[data-full] .ed__input { min-height: 0; resize: none; }
 .pg__task { margin-top: var(--space-1); max-width: 60ch; }
 .pg__body { display: grid; grid-template-columns: minmax(0, 1fr); }
 @container (min-width: 680px) { .pg__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

@@ -2,6 +2,7 @@
 import { h } from "../lib/dom.js";
 import { renderMarkdown } from "../lib/markdown.js";
 import { createEditor } from "../lib/code-editor.js";
+import { createFullscreenToggle } from "../lib/fullscreen.js";
 
 /** @typedef {Extract<import("../types").Block, { t: "playground" }>} PlaygroundBlock */
 
@@ -35,6 +36,8 @@ export class FdPlayground extends HTMLElement {
   #frame = 0;
   /** @type {ResizeObserver | null} */
   #observer = null;
+  /** @type {(() => void) | null} */
+  #exitFull = null;
 
   /** @param {PlaygroundBlock} value */
   set data(value) {
@@ -50,6 +53,7 @@ export class FdPlayground extends HTMLElement {
   /** @returns {void} */
   disconnectedCallback() {
     this.#observer?.disconnect();
+    this.#exitFull?.();
     cancelAnimationFrame(this.#frame);
   }
 
@@ -98,14 +102,19 @@ export class FdPlayground extends HTMLElement {
     });
     this.#observer.observe(viewport);
 
-    this.replaceChildren(h("section", { class: "pg", "aria-labelledby": `${id}-title` }, [
+    this.#exitFull?.();
+    const section = h("section", { class: "pg", "aria-labelledby": `${id}-title` });
+    const full = createFullscreenToggle(section);
+    this.#exitFull = full.exit;
+
+    section.append(...[
       h("header", { class: "pg__head" }, [
         h("div", {}, [
           h("p", { class: "eyebrow", id: `${id}-title`, text: isMd ? "Markdown playground" : "HTML & CSS playground" }),
           h("p", { class: "pg__task" }, [h("strong", { text: "Try it: " }), data.task]),
           h("p", { class: "pg__hint", id: hintId, text: "Tab indents. Press Esc, then Tab, to leave the editor." }),
         ]),
-        reset,
+        h("div", { class: "pg__actions" }, [full.button, reset]),
       ]),
       h("div", { class: "pg__body" }, [
         h("div", { class: "pg__editors" }, editors.map((e) => e.field)),
@@ -114,7 +123,8 @@ export class FdPlayground extends HTMLElement {
           viewport,
         ]),
       ]),
-    ]));
+    ]);
+    this.replaceChildren(section);
     update();
   }
 }
