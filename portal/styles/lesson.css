@@ -4,12 +4,12 @@
   .page--lesson { grid-template-columns: minmax(0, 1fr) 240px; gap: var(--space-7); }
 }
 
-.lesson { display: grid; gap: var(--space-6); min-width: 0; max-width: 760px; }
+.lesson { display: grid; gap: var(--space-section); min-width: 0; max-width: 760px; }
 .lesson__head { display: grid; gap: var(--space-3); padding-bottom: var(--space-5); border-bottom: 1px solid var(--border); }
 .lesson__kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .lesson__body { display: grid; gap: var(--space-5); min-width: 0; }
 .lesson__body > p, .lesson__list { max-width: var(--measure); }
-.lesson__h { font-size: var(--step-2); font-weight: 600; margin-top: var(--space-4); scroll-margin-top: var(--space-5); }
+.lesson__h { font-size: var(--step-2); font-weight: 600; margin-top: var(--space-6); scroll-margin-top: var(--space-5); }
 .lesson__h:focus { outline: none; }
 .lesson__list { margin: 0; padding-left: 1.3em; display: grid; gap: var(--space-2); }
 .lesson__list li::marker { color: var(--fg-faint); font-family: var(--font-mono); font-size: 0.85em; }
@@ -239,7 +239,7 @@
 .quiz__feedback[data-state="wrong"] { color: var(--danger); }
 
 /* Lesson footer */
-.lesson__foot { display: grid; gap: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--border); }
+.lesson__foot { display: grid; gap: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--border); }
 .lesson__done { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 .lesson__done p { font-size: var(--step--1); color: var(--fg-faint); }
 .btn--done { border-color: var(--ok); color: var(--ok); background: var(--accent-soft); }
