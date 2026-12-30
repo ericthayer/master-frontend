@@ -4,6 +4,7 @@ import { href } from "../lib/router.js";
 import { store } from "../lib/store.js";
 import { renderBlock } from "../lib/blocks.js";
 import { lessonKey, flatLessons } from "../data/modules.js";
+import "./fd-lesson-bar.js";
 
 const CHECK = "M5 12l5 5L20 7";
 const LEFT = "M19 12H5|M11 6l-6 6 6 6";
@@ -155,7 +156,10 @@ export class FdLessonView extends HTMLElement {
       }
     });
 
-    this.replaceChildren(h("div", { class: "page page--lesson" }, [article, outline]));
+    const bar = /** @type {import("./fd-lesson-bar.js").FdLessonBar} */ (document.createElement("fd-lesson-bar"));
+    bar.data = { key: this.#key, next: next ? { href: href(next.module.id, next.index), title: next.lesson.title } : null };
+
+    this.replaceChildren(h("div", { class: "page page--lesson" }, [article, outline]), bar);
     this.#syncToggle();
     this.#watchSections();
   }

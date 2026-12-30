@@ -3,6 +3,7 @@ import { h, icon } from "../lib/dom.js";
 import { href } from "../lib/router.js";
 import { store } from "../lib/store.js";
 import { modules, lessonKey, totalLessons, totalMinutes, flatLessons } from "../data/modules.js";
+import { moduleCard } from "./module-card.js";
 import { moduleStats } from "./module-stats.js";
 
 const ARROW = "M5 12h14|M13 6l6 6-6 6";
@@ -72,21 +73,10 @@ export class FdHome extends HTMLElement {
 
     const cards = modules.map((m, i) => {
       const stats = moduleStats(m);
-      return h("li", {}, [
-        h("a", { class: "mcard", href: href(m.id), style: `--mhue:${m.hue}` }, [
-          h("div", { class: "mcard__top" }, [
-            h("span", { class: "mcard__icon" }, [icon(m.icon)]),
-            h("span", { class: "mcard__num", text: String(i + 1).padStart(2, "0") }),
-          ]),
-          h("h3", { class: "mcard__title", text: m.title }),
-          h("p", { class: "mcard__tag", text: m.tagline }),
-          h("div", { class: "mcard__foot" }, [
-            h("span", { class: "pill", "data-state": stats.state, text: stats.label }),
-            h("span", { class: "mcard__meta", text: `${m.lessons.length} lessons · ${stats.minutes} min` }),
-          ]),
-          h("div", { class: "meter meter--thin", "aria-hidden": "true", style: `--pct:${stats.pct}%` }, [h("i")]),
-        ]),
-      ]);
+      return moduleCard({
+        href: href(m.id), hue: m.hue, icon: m.icon, title: m.title, tagline: m.tagline,
+        count: `${m.lessons.length} lessons`, meta: `${stats.minutes} min`, number: i + 1, stats,
+      });
     });
 
     const path = h("section", { class: "path", id: "path", "aria-labelledby": "path-title" }, [
@@ -103,14 +93,11 @@ export class FdHome extends HTMLElement {
         h("p", { text: "Not a lesson. Browse it whenever you want to see what CSS can do now." }),
       ]),
       h("ul", { class: "mgrid" }, [
-        h("li", {}, [
-          h("a", { class: "mcard", href: "css-wrapped/", style: "--mhue:var(--hue-comp)" }, [
-            h("div", { class: "mcard__top" }, [h("span", { class: "mcard__icon" }, [icon(GALLERY)])]),
-            h("h3", { class: "mcard__title", text: "CSS Wrapped" }),
-            h("p", { class: "mcard__tag", text: "A visual gallery of the new CSS features from 2025 and 2026, each with a demo to play with." }),
-            h("div", { class: "mcard__foot" }, [h("span", { class: "mcard__meta", text: "55 live demos" })]),
-          ]),
-        ]),
+        moduleCard({
+          href: "css-wrapped/", hue: "var(--hue-comp)", icon: GALLERY, title: "CSS Wrapped",
+          tagline: "A visual gallery of the new CSS features from 2025 and 2026, each with a demo to play with.",
+          meta: "55 live demos",
+        }),
       ]),
     ]);
 
