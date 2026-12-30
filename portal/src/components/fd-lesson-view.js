@@ -110,7 +110,7 @@ export class FdLessonView extends HTMLElement {
         h("span", { class: "pager__title", text: target.lesson.title }),
         target.module.id !== m.id ? h("span", { class: "chip", style: `--chip-hue:${target.module.hue}`, text: target.module.short }) : null,
       ])
-      : h("span");
+      : null;
 
     const article = h("article", { class: "lesson", "aria-labelledby": "lesson-title" }, [
       h("header", { class: "lesson__head" }, [
