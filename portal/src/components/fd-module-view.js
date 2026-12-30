@@ -6,6 +6,7 @@ import { lessonKey } from "../data/modules.js";
 import { moduleStats } from "./module-stats.js";
 
 const CHECK = "M5 12l5 5L20 7";
+const CHEVRON = "M9 6l6 6-6 6";
 const ARROW = "M5 12h14|M13 6l6 6-6 6";
 
 /** Module overview: outcome, progress and the ordered lesson list. */
@@ -70,6 +71,7 @@ export class FdModuleView extends HTMLElement {
             h("span", { class: "lrow__sum", text: lesson.summary }),
           ]),
           h("span", { class: "lrow__meta" }, [`${lesson.minutes} min`, done ? h("span", { class: "visually-hidden", text: ", completed" }) : null]),
+          h("span", { class: "lrow__go", "aria-hidden": "true" }, [icon(CHEVRON)]),
         ]),
       ]);
     }));
