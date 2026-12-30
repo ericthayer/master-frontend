@@ -8,6 +8,9 @@ import { moduleStats } from "./module-stats.js";
 
 const HOME = "M3 10.5L12 3l9 7.5|M5 9v11h14V9|M10 20v-6h4v6";
 const TEAM = "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z|M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1|M16 3.5a4 4 0 0 1 0 7|M18 14a5 5 0 0 1 4 5v2";
+const GALLERY = "M4 4h7v7H4z|M13 4h7v7h-7z|M4 13h7v7H4z|M16.5 13v7|M13 16.5h7";
+/** Overview links that are not modules. The gallery is its own page, so it has a real path. */
+const OVERVIEW_HREFS = /** @type {Record<string, string>} */ ({ home: "#home", glossary: "#glossary", team: "#team", "css-wrapped": "css-wrapped/" });
 const SYNC_TEXT = {
   connecting: "Connecting…",
   synced: "Synced to your account",
@@ -61,7 +64,7 @@ export class FdSidebar extends HTMLElement {
 
     /** @param {string} id @param {string} label @param {string} path @param {string} [hue] @param {HTMLElement | null} [count] */
     const link = (id, label, path, hue, count = null) => h("li", {}, [
-      h("a", { class: "side__link", href: id === "home" || id === "glossary" || id === "team" ? `#${id}` : href(id), "aria-current": this.#current === id ? "page" : undefined, style: hue ? `--link-hue:${hue}` : undefined }, [
+      h("a", { class: "side__link", href: OVERVIEW_HREFS[id] ?? href(id), "aria-current": this.#current === id ? "page" : undefined, style: hue ? `--link-hue:${hue}` : undefined }, [
         icon(path), h("span", { text: label }), count,
       ]),
     ]);
@@ -92,7 +95,7 @@ export class FdSidebar extends HTMLElement {
       h("div", { class: "side__scroll" }, [
         h("div", { class: "side__group" }, [
           h("p", { class: "eyebrow side__label", text: "Overview" }),
-          h("ul", { class: "side__list" }, [link("home", "Dashboard", HOME), link("glossary", "Glossary", BOOK), sync.isOwner ? link("team", "Team progress", TEAM) : null]),
+          h("ul", { class: "side__list" }, [link("home", "Dashboard", HOME), link("glossary", "Glossary", BOOK), link("css-wrapped", "CSS Wrapped", GALLERY), sync.isOwner ? link("team", "Team progress", TEAM) : null]),
         ]),
         h("div", { class: "side__group" }, [
           h("p", { class: "eyebrow side__label", text: "Modules" }),
